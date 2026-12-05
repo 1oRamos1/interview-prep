@@ -25,7 +25,7 @@ const TYPE_HE = {
 const COMPANY = {
   startup: "a fast-moving Israeli startup (Series A-B, ~50 people, informal, pragmatic, values ownership)",
   product: "a mid-size Israeli product company (like a well-known SaaS unicorn, structured process)",
-  enterprise: "a large Israeli enterprise / bank / defense-tech company (formal, Java/.NET, values fundamentals)",
+  enterprise: "a large Israeli enterprise / bank / defense-tech company (formal, values fundamentals)",
   bigtech: "an Israeli R&D center of a global big-tech company (structured, high bar on algorithms and design)",
 };
 const COMPANY_HE = { startup: "סטארטאפ", product: "חברת מוצר", enterprise: "אנטרפרייז / בנק", bigtech: "Big Tech" };

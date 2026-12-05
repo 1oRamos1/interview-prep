@@ -23,7 +23,7 @@ export const TYPE_LABEL = {
   hr: "HR",
 };
 export const LEVEL_LABEL = { easy: "קל", medium: "בינוני", hard: "קשה" };
-export const TRACK_LABEL_HE = { backend: "Backend", fullstack: "Fullstack", ai: "AI Solutions" };
+export const TRACK_LABEL_HE = { backend: "Backend", ai: "AI Solutions" };
 
 export function forTrack(track) {
   return questions.filter((q) => q.tracks.includes(track));

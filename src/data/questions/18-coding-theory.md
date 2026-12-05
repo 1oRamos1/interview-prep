@@ -1,14 +1,13 @@
 # שאלות קוד ותרחישים מעשיים | 💻 | שאלות "כתוב / הסבר / תקן" שמופיעות בראיונות טכניים ובמבחני בית
 @ type=coding tracks=all level=medium
 
-### מה יודפס? (JavaScript — var בלולאה עם setTimeout)
-@ tracks=fullstack,backend level=easy
-```js
-for (var i = 0; i < 3; i++) {
-  setTimeout(() => console.log(i), 0);
-}
+### מה יודפס? (Python — lambda בתוך לולאה)
+@ tracks=backend,ai level=easy
+```python
+funcs = [lambda: i for i in range(3)]
+print([f() for f in funcs])
 ```
-יודפס `3, 3, 3`. `var` הוא function-scoped — יש משתנה `i` אחד, וה-callbacks רצים אחרי שהלולאה הסתיימה. עם `let` יודפס `0, 1, 2` כי נוצר binding חדש לכל איטרציה.
+יודפס `[2, 2, 2]`. ה-lambda לא שומרת את הערך של `i` ברגע היצירה אלא את **המשתנה** עצמו (late binding), וכשקוראים לפונקציות הלולאה כבר הסתיימה ו-`i` שווה 2. תיקון: לקבע את הערך כ-default argument, `lambda i=i: i`, או להשתמש ב-`functools.partial`.
 
 ### מצא את הבאג בקוד הבא (Python — עדכון רשימה בזמן איטרציה)
 @ tracks=backend,ai level=easy
@@ -61,7 +60,7 @@ class LRUCache:
         if len(self.data) > self.cap:
             self.data.popitem(last=False)
 ```
-O(1) לפעולה. בראיון ייתכן שיבקשו בלי `OrderedDict` — אז hash map + doubly linked list ידנית. ב-JS: `Map` שומר סדר הכנסה (`delete` + `set` להזזה לסוף).
+O(1) לפעולה. בראיון ייתכן שיבקשו בלי `OrderedDict` — אז hash map + doubly linked list ידנית.
 
 ### כתוב endpoint שמחזיר רשימת משתמשים עם pagination, סינון ו-validation.
 @ tracks=backend,fullstack
@@ -166,26 +165,25 @@ def transfer(from_id: int, to_id: int, amount: float):
 
 ### איך היית מממש Rate Limiter פשוט בזיכרון (Fixed window)?
 @ tracks=backend
-```js
-class RateLimiter {
-  constructor(limit, windowMs) {
-    this.limit = limit;
-    this.windowMs = windowMs;
-    this.counters = new Map(); // key -> {start, count}
-  }
-  allow(key, now = Date.now()) {
-    const c = this.counters.get(key);
-    if (!c || now - c.start >= this.windowMs) {
-      this.counters.set(key, { start: now, count: 1 });
-      return true;
-    }
-    if (c.count < this.limit) {
-      c.count++;
-      return true;
-    }
-    return false;
-  }
-}
+```python
+import time
+
+class RateLimiter:
+    def __init__(self, limit, window_sec):
+        self.limit = limit
+        self.window = window_sec
+        self.counters = {}  # key -> [window_start, count]
+
+    def allow(self, key, now=None):
+        now = time.monotonic() if now is None else now
+        c = self.counters.get(key)
+        if c is None or now - c[0] >= self.window:
+            self.counters[key] = [now, 1]
+            return True
+        if c[1] < self.limit:
+            c[1] += 1
+            return True
+        return False
 ```
 להזכיר: חיסרון fixed window (burst בגבול חלונות), sliding window / token bucket, ניקוי מפתחות ישנים, ובמערכת מבוזרת — Redis.
 

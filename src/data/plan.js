@@ -27,7 +27,7 @@ export const plan = [
     week: "שבוע 3",
     title: "שפה מרכזית + OOP",
     items: [
-      { id: "w3-lang", text: "קטגוריית השפה שלך (Python / JS-TS / Java-C#-Go) — לעבור על הכל" },
+      { id: "w3-lang", text: "קטגוריית Python — לעבור על הכל" },
       { id: "w3-oop", text: "OOP, SOLID ו-Design Patterns — להכין דוגמה מפרויקט לכל עיקרון" },
       { id: "w3-code", text: "6 תרגילי קוד (BFS/DFS, Trees, Heap)" },
       { id: "w3-star", text: "לכתוב 6-8 סיפורי STAR (אתגר, קונפליקט, כישלון, יוזמה, למידה, צוות, דדליין)" },

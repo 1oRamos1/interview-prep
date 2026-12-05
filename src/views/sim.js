@@ -149,7 +149,7 @@ export function render(el) {
     const stageIdx = session.stages.indexOf(it.stage);
     let left = it.sec;
     const pills = session.stages.map((s, i) => `<span class="stage-pill ${i === stageIdx ? "cur" : i < stageIdx ? "done" : ""}">${esc(s)}</span>`).join("");
-    const lang = store.code(it.problem?.id || "").lang || "js";
+    const lang = "py";
     el.innerHTML = `
     <div class="row between mb">
       <div class="stage-pills">${pills}</div>
@@ -159,7 +159,7 @@ export function render(el) {
       it.coding
         ? `<div class="card"><div class="row between"><h2>💻 ${esc(it.problem.title)}</h2>${levelChip(it.problem.level)}</div><div class="answer">${md(it.problem.desc)}</div>
            <div class="callout small">בראיון אמיתי: הבהר דרישות, תאר פתרון נאיבי, שפר, כתוב קוד, בדוק — ותסביר בקול. כאן אפשר להוסיף הסבר בהערות.</div></div>
-           <div class="card"><div class="row between mb"><select id="lang" style="width:auto"><option value="js" ${lang === "js" ? "selected" : ""}>JavaScript</option><option value="py" ${lang === "py" ? "selected" : ""}>Python</option></select>
+           <div class="card"><div class="row between mb"><span class="chip">🐍 Python</span><select id="lang" hidden><option value="${lang}">Python</option></select>
            <button class="btn secondary small" id="run">▶ הרץ טסטים</button></div>
            <textarea class="code" id="ans" spellcheck="false"></textarea><div id="tests" class="mt"></div></div>`
         : `<div class="card"><div class="muted small">${catById.get(it.q.cat).icon} ${esc(catById.get(it.q.cat).title)} · ${TYPE_LABEL[it.q.type]}</div>
@@ -228,7 +228,7 @@ export function render(el) {
     const itemsEl = el.querySelector("#items");
     const blocks = session.items.map((it, i) => {
       const title = it.coding ? `💻 ${it.problem.title}` : it.q.q;
-      const ref = it.coding ? it.problem.solution[it.lang || "js"] : it.q.a;
+      const ref = it.coding ? it.problem.solution[it.lang || "py"] : it.q.a;
       const div = document.createElement("div");
       div.className = "card";
       div.innerHTML = `
@@ -285,7 +285,7 @@ export function render(el) {
             it.coding
               ? {
                   question: `Live coding problem: ${it.problem.title}\n${it.problem.desc}`,
-                  modelAnswer: `Reference solution (${it.problem.complexity}):\n${it.problem.solution[it.lang || "js"]}\nTest result of candidate: ${it.testResult ? (it.testResult.fatal ? it.testResult.fatal : `${it.testResult.passed}/${it.testResult.total} passed`) : "not run"}`,
+                  modelAnswer: `Reference solution (${it.problem.complexity}):\n${it.problem.solution[it.lang || "py"]}\nTest result of candidate: ${it.testResult ? (it.testResult.fatal ? it.testResult.fatal : `${it.testResult.passed}/${it.testResult.total} passed`) : "not run"}`,
                   answer: it.answer,
                   kind: "coding (judge correctness, complexity, code quality, edge cases)",
                 }

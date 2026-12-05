@@ -55,7 +55,7 @@ function detail(el, p) {
     return;
   }
   const saved = store.code(p.id);
-  let lang = saved.lang || "js";
+  let lang = "py"; // Python only
   let hintsShown = 0;
   el.innerHTML = `
   <div class="row between mb"><a href="#/coding">→ כל התרגילים</a><span id="solved">${saved.solved ? "✅ נפתר" : ""}</span></div>
@@ -83,11 +83,11 @@ function detail(el, p) {
     <div>
       <div class="card">
         <div class="row between mb">
-          <select id="lang" style="width:auto"><option value="js">JavaScript</option><option value="py">Python 🐍</option></select>
+          <span class="chip">🐍 Python</span><select id="lang" hidden><option value="py">Python</option></select>
           <div class="row"><button class="btn secondary small" id="reset">↺ איפוס</button><button class="btn" id="run">▶ הרץ טסטים</button><button class="btn ai" id="review">🤖 Code Review</button></div>
         </div>
         <textarea class="code" id="code" spellcheck="false"></textarea>
-        <div class="muted small mt">טיפ: <span class="kbd">Ctrl</span>+<span class="kbd">Enter</span> מריץ · <span class="kbd">Tab</span> מזיח · אפשר להשתמש ב-console.log / print</div>
+        <div class="muted small mt">טיפ: <span class="kbd">Ctrl</span>+<span class="kbd">Enter</span> מריץ · <span class="kbd">Tab</span> מזיח · אפשר להשתמש ב-print</div>
         <div id="out" class="mt"></div>
       </div>
       <div id="review-area"></div>

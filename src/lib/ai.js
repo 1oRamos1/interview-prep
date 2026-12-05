@@ -121,7 +121,6 @@ export function feedbackLang() {
 
 export const TRACK_LABEL = {
   backend: "Junior Backend Developer",
-  fullstack: "Junior Fullstack Developer",
   ai: "Junior AI Solutions Engineer / AI Engineer",
 };
 

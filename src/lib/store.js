@@ -7,7 +7,7 @@ const defaults = {
     apiKey: "",
     model: "claude-opus-5-5",
     effort: "medium",
-    track: "backend", // backend | fullstack | ai
+    track: "backend", // backend | ai
     lang: "he", // language of AI feedback
     theme: "dark",
     rememberKey: true,
@@ -33,6 +33,7 @@ function load() {
     const raw = JSON.parse(localStorage.getItem(KEY) || "{}");
     const s = { ...structuredClone(defaults), ...raw };
     s.settings = { ...defaults.settings, ...(raw.settings || {}) };
+    if (!["backend", "ai"].includes(s.settings.track)) s.settings.track = "backend"; // Fullstack track was removed
     // a key kept only for this tab lives in sessionStorage
     if (!s.settings.apiKey) s.settings.apiKey = sessionStorage.getItem(KEY + ":key") || "";
     return s;
@@ -72,7 +73,7 @@ export const store = {
     save();
   },
   code(id) {
-    return state.coding[id] || { solved: false, code: {}, lang: "js" };
+    return state.coding[id] || { solved: false, code: {}, lang: "py" };
   },
   setCode(id, patch) {
     state.coding[id] = { ...store.code(id), ...patch };

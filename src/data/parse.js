@@ -29,7 +29,7 @@ function parseMeta(line, into) {
   }
   for (const m of body.matchAll(/(\w+)=([^\s]+)/g)) {
     const [, k, v] = m;
-    if (k === "tracks") into.tracks = v === "all" ? ["backend", "fullstack", "ai"] : v.split(",");
+    if (k === "tracks") into.tracks = v === "all" ? ["backend", "ai"] : v.split(",").filter((t) => t === "backend" || t === "ai");
     else into[k] = v;
   }
 }
@@ -38,7 +38,7 @@ export function parseCategory(cat, raw) {
   const lines = raw.replace(/\r\n/g, "\n").split("\n");
   const head = (lines.find((l) => l.startsWith("# ")) || "# " + cat).slice(2).split("|").map((s) => s.trim());
   const category = { id: cat, title: head[0], icon: head[1] || "📘", desc: head[2] || "" };
-  const defaults = { type: "theory", level: "easy", tracks: ["backend", "fullstack", "ai"] };
+  const defaults = { type: "theory", level: "easy", tracks: ["backend", "ai"] };
   const questions = [];
   let cur = null;
   let inFence = false;

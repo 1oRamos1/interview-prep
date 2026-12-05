@@ -7,7 +7,6 @@ import { esc } from "../lib/ui.js";
 
 const TRACKS = [
   { id: "backend", label: "Backend", icon: "⚙️" },
-  { id: "fullstack", label: "Fullstack", icon: "🧱" },
   { id: "ai", label: "AI Solutions", icon: "🤖" },
 ];
 

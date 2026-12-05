@@ -1,4 +1,4 @@
-# OOP, SOLID ו-Design Patterns | 🧩 | עקרונות תכנון תוכנה — מאוד נפוץ בראיונות בקאנד בישראל (Java/C#/Python)
+# OOP, SOLID ו-Design Patterns | 🧩 | עקרונות תכנון תוכנה — מאוד נפוץ בראיונות בקאנד בישראל
 @ type=theory tracks=all level=easy
 
 ### מהם ארבעת עקרונות ה-OOP?
@@ -19,7 +19,7 @@
 
 ### מה ההבדל בין Interface ל-Abstract Class?
 @ level=medium
-**Interface** — חוזה בלבד (ב-Java 8+ גם default methods), אין state, מחלקה יכולה לממש הרבה interfaces. **Abstract class** — יכולה להכיל state, constructor, מימוש חלקי; ירושה יחידה (ב-Java/C#). כלל אצבע: interface ל"יכולת" (`Comparable`, `Serializable`), abstract class לבסיס משותף של משפחה קרובה עם קוד משותף.
+**Interface** — חוזה בלבד: אילו מתודות חייבות להיות, בלי state ובלי מימוש, ומחלקה יכולה לממש הרבה interfaces. **Abstract class** — בסיס משותף שיכול להכיל state, constructor ומימוש חלקי, ואי אפשר ליצור ממנו מופע. **בפייתון:** אין מילת מפתח `interface`. abstract class כותבים עם `abc.ABC` ו-`@abstractmethod`, וחוזה בסגנון interface מגדירים עם `typing.Protocol` (structural typing: מספיק שלמחלקה יש את המתודות, בלי לרשת). כלל אצבע: interface/Protocol ל"יכולת" (למשל `Comparable`), abstract class לבסיס משותף של משפחה קרובה עם קוד משותף.
 
 ### Composition over Inheritance — מה זה ולמה?
 @ level=medium
