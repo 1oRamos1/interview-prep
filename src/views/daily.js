@@ -298,7 +298,7 @@ function problemCard(p, onDone) {
       <div class="q-title">${esc(p.title)}<div class="q-meta"><span class="chip accent">שאלת קוד</span>${levelChip(p.level)}${p.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div></div></div>
     <div class="q-body hidden">
       <div class="answer">${md(p.desc)}</div>
-      <div class="callout small">📱 בנסיעה: חשוב על הגישה ותאר אותה במילים (או בהכתבה) — כמו שמסבירים למראיין לפני שכותבים קוד: רעיון, מבנה נתונים, סיבוכיות, מקרי קצה. את הקוד עצמו אפשר להריץ אחר כך בעורך.</div>
+      <div class="callout small">📱 בנסיעה: חשוב על הגישה ותאר אותה במילים (הקלדה או הכתבה) — כמו שמסבירים למראיין לפני שכותבים קוד: רעיון, מבנה נתונים, סיבוכיות, מקרי קצה. את הקוד עצמו אפשר להריץ אחר כך בעורך.</div>
       <textarea class="approach" placeholder="הגישה שלי: …"></textarea>
       <div class="row mt mic"></div>
       <div class="row mt">
@@ -359,12 +359,14 @@ function listenMode(host, items, date, redraw) {
 
   host.innerHTML = `
   <div class="listen-panel mt">
-    <div class="callout warn small">🚗 אם אתה נוהג — אל תסתכל על המסך ואל תקליד. המצב הזה מקריא שאלה, נותן זמן לענות בקול, מצפצף ומקריא את התשובה.</div>
+    <div class="callout small">🎧 ברכבת: עם אוזניות. המצב מקריא את השאלה ונותן זמן לחשוב, בראש או בלחש. אחרי צפצוף התשובה מוקראת ומופיעה גם על המסך. אפשר גם לבטל את ההקראה ולקרוא רק מהמסך.</div>
     ${voiceOk ? "" : `<div class="callout bad small">לא נמצא קול עברי במכשיר. באנדרואיד: הגדרות → שפה → פלט טקסט-לדיבור → התקן עברית. באייפון: הגדרות → נגישות → תוכן מדובר → קולות → עברית.</div>`}
     <div class="listen-now">
       <div class="muted small" id="l-pos"></div>
       <div id="l-title" class="listen-title"></div>
       <div id="l-phase" class="listen-phase"></div>
+      <button class="btn ghost small" id="l-reveal">👁 הצג תשובה</button>
+      <div id="l-answer" class="listen-answer md" hidden></div>
     </div>
     <div class="listen-controls">
       <button class="btn secondary" id="l-prev" title="הקודם">⏮</button>
@@ -396,13 +398,27 @@ function listenMode(host, items, date, redraw) {
     const p = it.r.p;
     return {
       title: p.title,
-      q: `שאלת קוד: ${p.title}. ${p.desc}. חשוב על הגישה, מבנה הנתונים והסיבוכיות, ותאר אותה בקול.`,
+      q: `שאלת קוד: ${p.title}. ${p.desc}. חשוב על הגישה, מבנה הנתונים והסיבוכיות, ונסח לעצמך את הפתרון.`,
       a: `הגישה: ${p.hints.join(". ")}. סיבוכיות: ${p.complexity}.`,
     };
   };
 
+  const answerMd = (it) =>
+    it.r.kind === "q"
+      ? it.r.q.a
+      : `**הגישה:**\n\n${it.r.p.hints.map((h) => "- " + h).join("\n")}\n\n**סיבוכיות:** ${it.r.p.complexity}`;
+  const reveal = (on) => {
+    const box = $("#l-answer");
+    const it = items[i];
+    box.hidden = !on || !it;
+    box.innerHTML = on && it ? md(answerMd(it)) : "";
+    $("#l-reveal").hidden = on || !it;
+  };
+  $("#l-reveal").onclick = () => reveal(true);
+
   const show = (phaseText) => {
     const it = items[i];
+    if (!["🔊 מקריא תשובה…", "⏸ מושהה", "📖 זמן לקרוא את התשובה… ⏭ להמשך"].includes(phaseText)) reveal(false);
     $("#l-pos").textContent = it ? `שאלה ${i + 1} מתוך ${items.length}` : "";
     $("#l-title").textContent = it ? texts(it).title : "🎉 סיימת את כל השאלות של היום";
     $("#l-phase").textContent = phaseText;
@@ -417,7 +433,7 @@ function listenMode(host, items, date, redraw) {
           clearInterval(t);
           return res();
         }
-        $("#l-phase").textContent = `🤔 תענה בקול… ${left}`;
+        $("#l-phase").textContent = `🤔 חשוב על התשובה… ${left}`;
         if (left <= 0) {
           clearInterval(t);
           res();
@@ -446,6 +462,7 @@ function listenMode(host, items, date, redraw) {
       await wait(store.state.audio.think, tk);
       if (tk.cancelled) return;
       beep();
+      reveal(true);
       if (store.state.audio.answers) {
         phase = "a";
         show("🔊 מקריא תשובה…");
@@ -453,7 +470,10 @@ function listenMode(host, items, date, redraw) {
         if (tk.cancelled) return;
       }
       markItem(it.key);
-      await new Promise((r) => setTimeout(r, 1200));
+      // time to read the answer on screen before moving on (⏭ skips)
+      const readSec = store.state.audio.answers ? 4 : Math.min(25, Math.max(6, Math.round(answerMd(it).length / 25)));
+      show("📖 זמן לקרוא את התשובה… ⏭ להמשך");
+      await new Promise((r) => setTimeout(r, readSec * 1000));
       if (tk.cancelled) return;
     }
     phase = "idle";
