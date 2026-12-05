@@ -231,15 +231,6 @@ details { margin: 8px 0; }
 }
 .daily-item.is-done .daily-check { background: var(--good); border-color: var(--good); }
 .daily-item.is-done .q-title { opacity: 0.6; }
-.daily-section h3 { margin: 8px 0; }
-.listen-panel { border-top: 1px solid var(--border); padding-top: 12px; }
-.listen-now { text-align: center; padding: 18px 8px; }
-.listen-title { font-size: 1.3rem; font-weight: 600; margin: 8px 0; }
-.listen-phase { font-size: 1.1rem; color: var(--accent-2); min-height: 1.6em; }
-.listen-controls { display: flex; gap: 10px; justify-content: center; }
-.listen-controls .btn { font-size: 1.4rem; padding: 12px 22px; border-radius: 16px; }
-.listen-rate { justify-content: center; }
-.listen-rate .btn { padding: 12px 20px; }
 
 /* ---------- bottom tab bar (phones) ---------- */
 #bottom-nav { display: none; }
@@ -262,8 +253,13 @@ details { margin: 8px 0; }
   .card { padding: 14px; }
   .q-head { padding: 12px; }
   .btn { padding: 9px 14px; }
-  .daily-actions .btn { flex: 1 1 100%; }
   textarea { font-size: 16px; } /* prevents iOS zoom on focus */
 }
 
-.listen-answer { text-align: start; margin-top: 10px; max-height: 45vh; overflow: auto; padding: 10px; border-radius: 10px; background: var(--bg-2, rgba(255,255,255,.04)); }
+.lc-title { display: block; color: inherit; text-decoration: none; }
+.lc-title:hover { color: var(--accent); }
+.day-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px; }
+.day-pill { text-align: center; padding: 6px 0; border-radius: 8px; border: 1px solid var(--border); color: inherit; text-decoration: none; font-size: .9rem; }
+.day-pill.part { border-color: var(--warn); }
+.day-pill.full { background: var(--good); border-color: var(--good); color: #fff; }
+.day-pill.cur { outline: 2px solid var(--accent); }

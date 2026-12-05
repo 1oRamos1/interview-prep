@@ -17,7 +17,7 @@ import * as settings from "./views/settings.js";
 
 const routes = [
   { sep: "תרגול" },
-  { path: "", icon: "📅", label: "תרגול יומי", view: daily },
+  { path: "", icon: "📅", label: "תוכנית יומית", view: daily },
   { path: "bank", icon: "📚", label: "מאגר שאלות", view: bank },
   { path: "cards", icon: "🃏", label: "כרטיסיות חזרה", view: cards },
   { path: "coding", icon: "💻", label: "תרגול קוד", view: coding },
@@ -32,7 +32,7 @@ const routes = [
   { sep: "" },
   { path: "settings", icon: "⚙️", label: "הגדרות ומפתח API", view: settings },
 ];
-// "daily/<date>" shows a past day
+// "daily/<n>" shows plan day n
 const aliases = { daily: "" };
 
 // bottom tab bar on phones

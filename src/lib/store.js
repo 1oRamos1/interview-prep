@@ -20,10 +20,8 @@ const defaults = {
   plan: {},
   // finished simulations
   sessions: [],
-  // daily practice: date (YYYY-MM-DD) -> { items: [keys], done: {key: true}, regen }
-  daily: {},
-  // listening-mode preferences
-  audio: { think: 20, rate: 1, answers: true },
+  // daily plan: item key ("lc:<slug>" | "design:<day>") -> true
+  lc: {},
   // activity days (YYYY-MM-DD) for streak
   days: [],
 };
@@ -34,7 +32,6 @@ function load() {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) || "{}");
     const s = { ...structuredClone(defaults), ...raw };
-    s.audio = { ...defaults.audio, ...(raw.audio || {}) };
     s.settings = { ...defaults.settings, ...(raw.settings || {}) };
     // a key kept only for this tab lives in sessionStorage
     if (!s.settings.apiKey) s.settings.apiKey = sessionStorage.getItem(KEY + ":key") || "";
@@ -96,19 +93,14 @@ export const store = {
     touchDay();
     save();
   },
-  daily(date) {
-    return state.daily[date];
+  lcDone(key) {
+    return !!state.lc[key];
   },
-  setDaily(date, patch) {
-    state.daily[date] = { ...(state.daily[date] || { items: [], done: {}, regen: 0 }), ...patch };
-    // keep ~4 months of history
-    const keys = Object.keys(state.daily).sort();
-    for (const k of keys.slice(0, Math.max(0, keys.length - 120))) delete state.daily[k];
-    if (patch.done) touchDay();
-    save();
-  },
-  setAudio(patch) {
-    state.audio = { ...state.audio, ...patch };
+  setLc(key, v) {
+    if (v) {
+      state.lc[key] = true;
+      touchDay();
+    } else delete state.lc[key];
     save();
   },
   streak() {

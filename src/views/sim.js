@@ -98,7 +98,7 @@ export function render(el) {
       <h1>🎬 סימולציית ראיון</h1>
       <p>ראיון בתנאי אמת: טיימר לכל שאלה, בלי להציץ בתשובות. בסוף — ${hasKey() ? "ציון וביקורת מפורטת מה-AI לכל תשובה + סיכום כולל" : "השוואה לתשובות מודל ודירוג עצמי (עם מפתח API תקבל ציון AI)"}.</p>
     </div>
-    <div class="callout">מסלול נוכחי: <strong>${TRACK_LABEL[track]}</strong> · <a href="#/daily">שנה בתרגול היומי</a></div>
+    <div class="callout">מסלול נוכחי: <strong>${TRACK_LABEL[track]}</strong> · <a href="#/progress">שנה בעמוד ההתקדמות</a></div>
     <div class="grid cols-3 mt">
       ${Object.entries(PRESETS)
         .map(([id, p]) => `<div class="card" style="cursor:pointer" data-preset="${id}"><h3>${p.label}</h3><p class="muted small">${p.desc}</p></div>`)

@@ -73,7 +73,7 @@ export function render(el) {
     <div class="card">
       <h3>🚀 מה לעשות עכשיו</h3>
       <div class="stack">
-        <a class="btn" href="#/daily">📅 התרגול היומי</a>
+        <a class="btn" href="#/daily">📅 התוכנית היומית</a>
         <a class="btn secondary" href="#/sim">🎬 סימולציית ראיון מלאה</a>
         <a class="btn ai" href="#/interview">🤖 ראיון דינמי עם מראיין AI</a>
         <a class="btn secondary" href="#/cards">🃏 10 כרטיסיות חזרה ${review ? `(${review} לחזור)` : ""}</a>
