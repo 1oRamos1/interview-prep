@@ -1,5 +1,5 @@
 // NeetCode 150 (neetcode.io/practice) — the standard interview problem list, grouped by topic.
-// Only names + LeetCode slugs; the problems themselves live on LeetCode.
+// Statements, hints and solutions (written for this app) are in ./lc/*.md, keyed by slug.
 // Format per topic: [title, leetcode-slug, difficulty E|M|H]
 
 export const TOPICS = [
@@ -199,14 +199,11 @@ export const problems = TOPICS.flatMap(([topic, topicTitle, list]) =>
   list.map(([title, slug, diff], idx) => ({ title, slug, diff, topic, topicTitle, idx }))
 );
 
-export const lcUrl = (p) => `https://leetcode.com/problems/${p.slug}/`;
-export const videoUrl = (p) => `https://www.youtube.com/results?search_query=${encodeURIComponent("neetcode " + p.title)}`;
-
 /**
  * Split into days: each day takes PER_DAY problems from different topics.
  * Easy first, then Medium, then Hard; within a level, roadmap order.
  */
-export const PER_DAY = 4;
+export const PER_DAY = 2;
 export function buildDays(per = PER_DAY) {
   const rest = [...problems].sort(
     (a, b) => DIFF[a.diff] - DIFF[b.diff] || TIER[a.topic] - TIER[b.topic] || a.idx - b.idx

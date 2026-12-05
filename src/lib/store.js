@@ -20,7 +20,7 @@ const defaults = {
   plan: {},
   // finished simulations
   sessions: [],
-  // daily plan: item key ("lc:<slug>" | "design:<day>") -> true
+  // daily plan: item key -> item state (see store.item)
   lc: {},
   // activity days (YYYY-MM-DD) for streak
   days: [],
@@ -93,15 +93,18 @@ export const store = {
     touchDay();
     save();
   },
-  lcDone(key) {
-    return !!state.lc[key];
+  // daily plan items: key -> { done, idea, ideaReview, code, codeReview, sql, answer, grade }
+  item(key) {
+    const v = state.lc[key];
+    return v === true ? { done: true } : v || {};
   },
-  setLc(key, v) {
-    if (v) {
-      state.lc[key] = true;
-      touchDay();
-    } else delete state.lc[key];
+  setItem(key, patch) {
+    state.lc[key] = { ...store.item(key), ...patch };
+    if (patch.done) touchDay();
     save();
+  },
+  lcDone(key) {
+    return !!store.item(key).done;
   },
   streak() {
     const days = new Set(state.days);

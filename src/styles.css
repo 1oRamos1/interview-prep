@@ -256,10 +256,18 @@ details { margin: 8px 0; }
   textarea { font-size: 16px; } /* prevents iOS zoom on focus */
 }
 
-.lc-title { display: block; color: inherit; text-decoration: none; }
-.lc-title:hover { color: var(--accent); }
 .day-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px; }
 .day-pill { text-align: center; padding: 6px 0; border-radius: 8px; border: 1px solid var(--border); color: inherit; text-decoration: none; font-size: .9rem; }
 .day-pill.part { border-color: var(--warn); }
 .day-pill.full { background: var(--good); border-color: var(--good); color: #fff; }
 .day-pill.cur { outline: 2px solid var(--accent); }
+.plan-sum { display: flex; align-items: center; gap: 10px; list-style: none; }
+.plan-sum::-webkit-details-marker { display: none; }
+.plan-sum .daily-check { flex: none; }
+.plan-item.is-done .q-title { opacity: 0.6; }
+.plan-body textarea { width: 100%; }
+.plan-body h4 { margin: 14px 0 4px; }
+.table-wrap { overflow-x: auto; direction: ltr; }
+.sql-table { font-size: 13px; }
+.sql-table td, .sql-table th { text-align: left; white-space: nowrap; }
+.example { display: inline-block; direction: ltr; text-align: left; }

@@ -166,3 +166,80 @@ Score 0-10 where 7 = a solid junior answer.`,
     effort: "medium",
   });
 }
+
+export const IDEA_SCHEMA = {
+  type: "object",
+  additionalProperties: false,
+  properties: {
+    verdict: { type: "string", enum: ["correct", "partial", "incorrect"] },
+    feedback: { type: "string" },
+    complexity: { type: "string" },
+    edge_cases: { type: "array", items: { type: "string" } },
+    hint: { type: "string" },
+    skeleton: { type: "string" },
+  },
+  required: ["verdict", "feedback", "complexity", "edge_cases", "hint", "skeleton"],
+};
+
+/** Check the candidate's verbal idea for an algorithm problem and build a partial-code skeleton from it. */
+export function reviewIdea({ title, statement, reference, idea }) {
+  return askJSON({
+    system: `You are a senior engineer running a coding interview for a junior candidate. ${candidateContext()}
+The candidate first explains the IDEA of their solution in words (as they would to an interviewer before coding). You:
+1. Decide if the idea solves the problem correctly and efficiently enough for an interview: "correct", "partial" (right direction but a real gap: wrong complexity, missing key step or edge case), or "incorrect".
+2. "feedback": short, direct, like a good interviewer. Say what is right, what is wrong or missing, and why. Do not reveal the full solution if the idea is not correct.
+3. "complexity": the time/space complexity of THEIR idea (and the optimal one if theirs is worse).
+4. "edge_cases": edge cases they should handle (short items).
+5. "hint": if not correct, one guiding hint toward the right approach without giving it away; if correct, an empty string.
+6. "skeleton": Python 3 partial code for them to complete. If the idea is correct or partial, follow THEIR approach (their data structures and steps). If incorrect, follow the correct approach. Use the same function/class signature as the reference solution. Keep the structure (signature, main loop, data structures) and replace the key logic with 2-5 "# TODO:" lines that say what is missing, without giving it away. Never output the complete solution in the skeleton.
+Write feedback, complexity, edge_cases and hint in ${feedbackLang()}. Code and code comments in English.`,
+    prompt: `Problem: ${title}
+"""${statement}"""
+
+Reference solution (for you only, the candidate does not see it):
+"""${reference}"""
+
+Candidate's idea:
+"""${idea}"""`,
+    schema: IDEA_SCHEMA,
+    effort: "medium",
+  });
+}
+
+export const CODE_REVIEW_SCHEMA = {
+  type: "object",
+  additionalProperties: false,
+  properties: {
+    correct: { type: "boolean" },
+    score: { type: "integer", description: "0-10" },
+    summary: { type: "string" },
+    bugs: { type: "array", items: { type: "string" } },
+    improvements: { type: "array", items: { type: "string" } },
+    fixed_code: { type: "string" },
+  },
+  required: ["correct", "score", "summary", "bugs", "improvements", "fixed_code"],
+};
+
+/** Review candidate code (algorithm, SQL or low-level design) against the task and a reference solution. */
+export function reviewCode({ kind, title, statement, reference, idea, code, language = "Python" }) {
+  return askJSON({
+    system: `You are a senior engineer reviewing a junior candidate's ${language} code in an interview. ${candidateContext()}
+Check correctness first: trace the code mentally on the examples in the task and on edge cases. "correct" is true only if it fully solves the task (small style issues are fine).
+Then judge complexity, readability and naming like an interviewer would. Score 0-10 where 7 = solid junior answer.
+"bugs": concrete problems (wrong results, crashes, missed edge cases), each pointing to the line or construct. Empty if none.
+"improvements": optional polish (complexity, clarity, idiomatic ${language}). Keep it short.
+"fixed_code": the candidate's code with the minimal changes needed to make it correct and clean, keeping their approach. If it is already correct, return it unchanged.
+Write summary, bugs and improvements in ${feedbackLang()}.`,
+    prompt: `Task type: ${kind}
+Task: ${title}
+"""${statement}"""
+
+Reference solution (one valid approach, for you only):
+"""${reference}"""
+${idea ? `\nCandidate's stated idea:\n"""${idea}"""\n` : ""}
+Candidate's code:
+"""${code}"""`,
+    schema: CODE_REVIEW_SCHEMA,
+    effort: "medium",
+  });
+}

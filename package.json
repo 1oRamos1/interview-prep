@@ -6,7 +6,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "check": "node scripts/check-data.mjs"
+    "check": "node scripts/check-data.mjs && node scripts/check-plan.mjs",
+    "check:py": "python3 scripts/tests/lc_solutions.py && python3 scripts/tests/design_solutions.py && node scripts/check-python.mjs"
   },
   "repository": {
     "type": "git",
@@ -18,7 +19,8 @@
   },
   "homepage": "https://github.com/1oRamos1/interview-prep#readme",
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.17.0"
+    "@anthropic-ai/sdk": "^1.17.0",
+    "sql.js": "^1.17.0"
   },
   "devDependencies": {
     "vite": "^8.4.1"
