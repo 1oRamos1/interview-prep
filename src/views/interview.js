@@ -50,6 +50,7 @@ export function render(el) {
         <div class="field"><label>אורך</label><select id="len"><option value="4">קצר (~4 שאלות)</option><option value="7" selected>רגיל (~7 שאלות)</option><option value="12">ארוך (~12 שאלות)</option></select></div>
         <div class="field"><label>מצב</label><select id="mode"><option value="real">ריאלי — משוב רק בסוף</option><option value="coach">מאמן — משוב קצר אחרי כל תשובה</option></select></div>
       </div>
+      <div class="field"><label>נושאים לכיסוי (אופציונלי)</label><input type="text" id="topics" placeholder="למשל: Redis, אינדקסים ב-DB, RAG" value="${esc(sessionStorage.getItem("ipil:interviewTopics") || "")}"></div>
       <details><summary>➕ התאמה למשרה ספציפית (מומלץ!)</summary>
         <div class="field mt"><label>תיאור המשרה (הדבק מלינקדאין / אתר החברה)</label><textarea id="jd" placeholder="Junior Backend Engineer — Python, FastAPI, PostgreSQL, AWS..."></textarea></div>
         <div class="field"><label>קורות החיים / פרויקטים שלך (טקסט) — המראיין ישאל עליהם</label><textarea id="cv" placeholder="הדבק כאן טקסט מקורות החיים"></textarea></div>
@@ -66,7 +67,9 @@ export function render(el) {
         mode: el.querySelector("#mode").value,
         jd: el.querySelector("#jd").value.trim(),
         cv: el.querySelector("#cv").value.trim(),
+        topics: el.querySelector("#topics").value.trim(),
       };
+      sessionStorage.removeItem("ipil:interviewTopics");
       chat(cfg);
     };
   };
@@ -77,6 +80,7 @@ ${candidateContext()}
 Interview format: ${TYPES[cfg.type]}.
 Difficulty: ${{ friendly: "friendly and encouraging, start easy and give gentle nudges", realistic: "realistic for a junior hire in Israel in 2026", tough: "demanding: dig deep with follow-ups, challenge vague answers, ask 'why' and 'what if it scales 100x'" }[cfg.level]}.
 Planned length: about ${cfg.len} main questions (follow-ups don't count).
+${cfg.topics ? `Focus your questions on these topics (one main question per topic where possible): ${cfg.topics}.` : ""}
 ${cfg.jd ? `\nJob description:\n<job_description>\n${cfg.jd}\n</job_description>\nTailor questions to this role's stack and responsibilities.` : ""}
 ${cfg.cv ? `\nCandidate CV / projects:\n<cv>\n${cfg.cv}\n</cv>\nAsk about specific items from it where natural.` : ""}
 

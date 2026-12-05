@@ -71,7 +71,7 @@ export function render(el, [catParam]) {
   apply();
 }
 
-export function questionItem(q, { open = false } = {}) {
+export function questionItem(q, { open = false, onStatus } = {}) {
   const st = store.q(q.id);
   const cat = catById.get(q.cat);
   const item = h(`
@@ -95,7 +95,7 @@ export function questionItem(q, { open = false } = {}) {
   let built = false;
   const toggle = () => {
     if (!built) {
-      buildBody(q, body, item);
+      buildBody(q, body, item, onStatus);
       built = true;
     }
     body.classList.toggle("hidden");
@@ -105,7 +105,7 @@ export function questionItem(q, { open = false } = {}) {
   return item;
 }
 
-function buildBody(q, body, item) {
+function buildBody(q, body, item, onStatus) {
   const st = store.q(q.id);
   body.innerHTML = `
     ${q.hint ? `<div class="callout">💡 <strong>רמז:</strong> ${esc(q.hint)}</div>` : ""}
@@ -142,6 +142,7 @@ function buildBody(q, body, item) {
     b.addEventListener("click", () => {
       store.setQ(q.id, { status: b.dataset.st });
       item.querySelector(".q-status").textContent = STATUS_ICON[b.dataset.st];
+      onStatus?.(b.dataset.st);
       body.querySelectorAll("[data-st]").forEach((x) => (x.className = "btn small secondary"));
       if (b.dataset.st === "known") b.className = "btn small good";
       if (b.dataset.st === "review") b.className = "btn small warn";
@@ -158,6 +159,7 @@ function buildBody(q, body, item) {
       area.innerHTML = renderGrade(g);
       store.setQ(q.id, { lastScore: g.score, status: g.score >= 8 ? "known" : g.score <= 5 ? "review" : store.q(q.id).status });
       item.querySelector(".q-status").textContent = STATUS_ICON[store.q(q.id).status];
+      onStatus?.(store.q(q.id).status);
     } catch (e) {
       box.error(e);
     }

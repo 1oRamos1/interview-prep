@@ -4,6 +4,7 @@ import { hasKey, MODELS } from "./lib/ai.js";
 import { $ } from "./lib/ui.js";
 
 import * as home from "./views/home.js";
+import * as daily from "./views/daily.js";
 import * as guide from "./views/guide.js";
 import * as planView from "./views/plan.js";
 import * as bank from "./views/bank.js";
@@ -15,11 +16,8 @@ import * as tools from "./views/tools.js";
 import * as settings from "./views/settings.js";
 
 const routes = [
-  { sep: "התחלה" },
-  { path: "", icon: "🏠", label: "דשבורד", view: home },
-  { path: "guide", icon: "🧭", label: "מדריך ומחקר 2026", view: guide },
-  { path: "plan", icon: "🗓️", label: "תוכנית הכנה", view: planView },
   { sep: "תרגול" },
+  { path: "", icon: "📅", label: "תרגול יומי", view: daily },
   { path: "bank", icon: "📚", label: "מאגר שאלות", view: bank },
   { path: "cards", icon: "🃏", label: "כרטיסיות חזרה", view: cards },
   { path: "coding", icon: "💻", label: "תרגול קוד", view: coding },
@@ -27,9 +25,36 @@ const routes = [
   { path: "sim", icon: "🎬", label: "סימולציית ראיון", view: sim },
   { path: "interview", icon: "🤖", label: "ראיון AI דינמי", view: interview },
   { path: "tools", icon: "🛠️", label: "כלי AI", view: tools },
+  { sep: "מעקב והכנה" },
+  { path: "progress", icon: "📊", label: "התקדמות", view: home },
+  { path: "guide", icon: "🧭", label: "מדריך ומחקר 2026", view: guide },
+  { path: "plan", icon: "🗓️", label: "תוכנית הכנה", view: planView },
   { sep: "" },
   { path: "settings", icon: "⚙️", label: "הגדרות ומפתח API", view: settings },
 ];
+// "daily/<date>" shows a past day
+const aliases = { daily: "" };
+
+// bottom tab bar on phones
+const tabs = [
+  { path: "", icon: "📅", label: "יומי" },
+  { path: "bank", icon: "📚", label: "שאלות" },
+  { path: "coding", icon: "💻", label: "קוד" },
+  { path: "sim", icon: "🎬", label: "ראיון" },
+  { path: "more", icon: "☰", label: "עוד" },
+];
+
+function renderTabs(active) {
+  const inTabs = tabs.some((t) => t.path === active);
+  $("#bottom-nav").innerHTML = tabs
+    .map((t) =>
+      t.path === "more"
+        ? `<button type="button" id="more-tab" class="${inTabs ? "" : "active"}"><span>${t.icon}</span><span>${t.label}</span></button>`
+        : `<a href="#/${t.path}" class="${t.path === active ? "active" : ""}"><span>${t.icon}</span><span>${t.label}</span></a>`
+    )
+    .join("");
+  $("#more-tab").onclick = () => $("#sidebar").classList.toggle("open");
+}
 
 function renderNav(active) {
   $("#nav").innerHTML = routes
@@ -52,11 +77,13 @@ export function renderAIStatus() {
 let cleanup = null;
 function router() {
   const hash = location.hash.replace(/^#\/?/, "");
-  const [path, ...rest] = hash.split("/");
+  const [raw, ...rest] = hash.split("/");
+  const path = raw in aliases ? aliases[raw] : raw;
   const route = routes.find((r) => r.view && r.path === path) || routes.find((r) => r.path === "");
   if (typeof cleanup === "function") cleanup();
   cleanup = null;
   renderNav(route.path);
+  renderTabs(route.path);
   renderAIStatus();
   const el = $("#view");
   el.innerHTML = "";

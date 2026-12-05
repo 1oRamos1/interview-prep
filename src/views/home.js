@@ -44,7 +44,7 @@ export function render(el) {
 
   el.innerHTML = `
   <div class="page-head">
-    <h1>שלום! מוכן לראיון הבא? 🎯</h1>
+    <h1>📊 ההתקדמות שלי</h1>
     <p>הכנה מלאה לראיונות ג'וניור בישראל — שאלות, סימולציות, תרגול קוד ו-AI שנותן ביקורת אמיתית.</p>
   </div>
 
@@ -73,7 +73,8 @@ export function render(el) {
     <div class="card">
       <h3>🚀 מה לעשות עכשיו</h3>
       <div class="stack">
-        <a class="btn" href="#/sim">🎬 סימולציית ראיון מלאה</a>
+        <a class="btn" href="#/daily">📅 התרגול היומי</a>
+        <a class="btn secondary" href="#/sim">🎬 סימולציית ראיון מלאה</a>
         <a class="btn ai" href="#/interview">🤖 ראיון דינמי עם מראיין AI</a>
         <a class="btn secondary" href="#/cards">🃏 10 כרטיסיות חזרה ${review ? `(${review} לחזור)` : ""}</a>
         <a class="btn secondary" href="#/coding">💻 תרגיל קוד יומי</a>

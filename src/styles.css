@@ -221,3 +221,47 @@ th { color: var(--muted); font-weight: 600; }
 details summary { cursor: pointer; font-weight: 600; }
 details { margin: 8px 0; }
 .kbd { font-family: var(--mono); background: var(--card-2); border: 1px solid var(--border); border-radius: 5px; padding: 0 5px; font-size: 0.8rem; }
+
+/* ---------- daily practice ---------- */
+.daily-item { display: flex; gap: 10px; align-items: flex-start; }
+.daily-content { flex: 1; min-width: 0; }
+.daily-check {
+  flex-shrink: 0; width: 30px; height: 30px; margin-top: 10px; border-radius: 50%; cursor: pointer;
+  border: 2px solid var(--border); background: var(--card); color: #fff; font-size: 16px; font-weight: 700;
+}
+.daily-item.is-done .daily-check { background: var(--good); border-color: var(--good); }
+.daily-item.is-done .q-title { opacity: 0.6; }
+.daily-section h3 { margin: 8px 0; }
+.listen-panel { border-top: 1px solid var(--border); padding-top: 12px; }
+.listen-now { text-align: center; padding: 18px 8px; }
+.listen-title { font-size: 1.3rem; font-weight: 600; margin: 8px 0; }
+.listen-phase { font-size: 1.1rem; color: var(--accent-2); min-height: 1.6em; }
+.listen-controls { display: flex; gap: 10px; justify-content: center; }
+.listen-controls .btn { font-size: 1.4rem; padding: 12px 22px; border-radius: 16px; }
+.listen-rate { justify-content: center; }
+.listen-rate .btn { padding: 12px 20px; }
+
+/* ---------- bottom tab bar (phones) ---------- */
+#bottom-nav { display: none; }
+@media (max-width: 900px) {
+  .menu-toggle { display: none; }
+  #view { padding-top: 18px; padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
+  #bottom-nav {
+    display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+    background: var(--bg-2); border-top: 1px solid var(--border);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  #bottom-nav a, #bottom-nav button {
+    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 0 6px;
+    color: var(--muted); text-decoration: none; font: inherit; font-size: 0.72rem; background: none; border: 0; cursor: pointer;
+  }
+  #bottom-nav span:first-child { font-size: 1.25rem; }
+  #bottom-nav .active { color: var(--accent); }
+  #sidebar { bottom: 0; padding-bottom: 70px; }
+  h1 { font-size: 1.4rem; }
+  .card { padding: 14px; }
+  .q-head { padding: 12px; }
+  .btn { padding: 9px 14px; }
+  .daily-actions .btn { flex: 1 1 100%; }
+  textarea { font-size: 16px; } /* prevents iOS zoom on focus */
+}

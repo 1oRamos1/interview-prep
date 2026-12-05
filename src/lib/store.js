@@ -20,6 +20,10 @@ const defaults = {
   plan: {},
   // finished simulations
   sessions: [],
+  // daily practice: date (YYYY-MM-DD) -> { items: [keys], done: {key: true}, regen }
+  daily: {},
+  // listening-mode preferences
+  audio: { think: 20, rate: 1, answers: true },
   // activity days (YYYY-MM-DD) for streak
   days: [],
 };
@@ -30,6 +34,7 @@ function load() {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) || "{}");
     const s = { ...structuredClone(defaults), ...raw };
+    s.audio = { ...defaults.audio, ...(raw.audio || {}) };
     s.settings = { ...defaults.settings, ...(raw.settings || {}) };
     // a key kept only for this tab lives in sessionStorage
     if (!s.settings.apiKey) s.settings.apiKey = sessionStorage.getItem(KEY + ":key") || "";
@@ -91,6 +96,21 @@ export const store = {
     touchDay();
     save();
   },
+  daily(date) {
+    return state.daily[date];
+  },
+  setDaily(date, patch) {
+    state.daily[date] = { ...(state.daily[date] || { items: [], done: {}, regen: 0 }), ...patch };
+    // keep ~4 months of history
+    const keys = Object.keys(state.daily).sort();
+    for (const k of keys.slice(0, Math.max(0, keys.length - 120))) delete state.daily[k];
+    if (patch.done) touchDay();
+    save();
+  },
+  setAudio(patch) {
+    state.audio = { ...state.audio, ...patch };
+    save();
+  },
   streak() {
     const days = new Set(state.days);
     let n = 0;
@@ -122,8 +142,9 @@ export const store = {
   },
 };
 
-function dayStr(d) {
-  return d.toISOString().slice(0, 10);
+export function dayStr(d = new Date()) {
+  // local date, not UTC — a morning commute in Israel must not land on "yesterday"
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 function touchDay() {
   const t = dayStr(new Date());
